@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f1f5f9;color:#1e293b}.hidden{display:none!important}
+button,input,select{font:inherit}button{padding:10px 15px;margin:4px 2px;border:0;border-radius:7px;background:#2563eb;color:white;cursor:pointer}
+button:hover{opacity:.85}input,select{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #cbd5e1;border-radius:7px}
+label{font-weight:600}.auth-container{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#172554,#2563eb)}
+.auth-box{width:100%;max-width:400px;padding:30px;border-radius:15px;background:white}.auth-box h1,.auth-box p{text-align:center;margin-bottom:18px}.auth-box h1{color:#172554}.auth-box button[type=submit]{width:100%}
+.switch-text{margin-top:15px;text-align:center}.switch-text button{background:none;color:#2563eb}.message{margin-top:12px;text-align:center}
+.layout{display:flex;min-height:100vh}.sidebar{width:220px;flex-shrink:0;padding:24px 15px;background:#172554;color:white}.sidebar h2{margin-bottom:30px}
+.sidebar a{display:block;padding:13px;margin-bottom:8px;border-radius:8px;color:#dbeafe;text-decoration:none}.sidebar a:hover{background:#2563eb;color:white}
+.main{flex:1;min-width:0;padding:25px}.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px;margin:22px 0}
+.card,.panel{padding:20px;margin-bottom:20px;border-radius:12px;background:white;box-shadow:0 3px 12px #0000000d}
+.card p{margin-bottom:10px;color:#64748b}.card h2{color:#aabde7;font-size:25px}.panel h2{margin-bottom:15px}
+.notice{margin:10px 0;color:#64748b;font-size:14px}.logout,.delete{background:#dc2626}.edit{background:#0f766e}.cancel{background:#64748b}
+.search{max-width:350px}.table-wrap{overflow-x:auto}table{width:100%;min-width:600px;border-collapse:collapse}
+th,td{padding:12px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#eff6ff}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.profile-heading{color:#172554;margin-bottom:20px}.profile-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
+.profile-item{background:#eff6ff;padding:15px;border-radius:8px;overflow-wrap:anywhere}.profile-item p{color:#64748b;margin-bottom:7px}
+.status-pass{color:#15803d;font-weight:bold}.status-fail{color:#dc2626;font-weight:bold}
+@media(max-width:700px){.sidebar{width:140px;padding:15px 8px}.sidebar h2{font-size:16px}.sidebar a{font-size:13px;padding:10px 6px}.main{padding:13px}}
+@media print{body{background:white}body *{visibility:hidden}#profileSection,#profileSection *{visibility:visible}
+#profileSection{display:block!important;position:absolute;top:0;left:0;width:100%;box-shadow:none;margin:0}
+.no-print{display:none!important}.table-wrap{overflow:visible}table{min-width:0;width:100%}th,td{padding:8px}}
+/* DAY 8 - PROFESSIONAL UI DESIGN */
+
+body {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #172554;
+  color: white;
+  box-shadow: 3px 0 12px rgba(0,0,0,0.12);
+}
+
+.sidebar a {
+  display: block;
+  color: #e2e8f0;
+  padding: 13px 16px;
+  margin: 5px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: #a3b5da;
+  color: white;
+  transform: translateX(4px);
+}
+
+/* Main Content */
+.main {
+  padding: 25px;
+}
+
+/* Panels */
+.panel {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.panel h2 {
+  color: #1e3a8a;
+  margin-bottom: 18px;
+}
+
+/* Dashboard Cards */
+.card {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  padding: 22px;
+  border-radius: 13px;
+  box-shadow: 0 5px 14px rgba(37,99,235,0.18);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Buttons */
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Inputs */
+input, select, textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin: 7px 0 14px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #74bba9;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th {
+  background: #4275f7;
+  color: white;
+  padding: 13px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td {
+  background: #eff6ff;
+}
+
+/* Form Layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* Student Profile */
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.profile-item {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .main {
+    padding: 12px;
+  }
+
+  .form-grid,
+  .profile-details {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .sidebar a {
+    padding: 10px;
+  }
+}
+/* Dashboard cards: white with light blue accents */
+.card {
+  background: #ffffff;
+  color: #1e3a8a;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.10);
+  transition: 0.3s;
+}
+
+.card p {
+  color: #64748b;
+}
+
+.card h2 {
+  color: #2563eb;
+  font-size: 25px;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(37, 99, 235, 0.15);
+}
+.made-by {
+  margin-top: 24px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+<section class="auth-container" id="authSection">
+ <div class="auth-box">
+  <h1>🎓 Student MS</h1><p id="authSubtitle">Admin Login</p>
+  <form id="loginForm"><input id="loginUsername" placeholder="Username" required><input id="loginPassword" type="password" placeholder="Password" required><button type="submit">Login</button></form>
+  <form id="registerForm" class="hidden"><input id="regUsername" placeholder="Create Username" required><input id="regPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required><input id="confirmPassword" type="password" placeholder="Confirm Password" required><button type="submit">Register Admin</button></form>
+  <div class="switch-text"><span id="switchLabel">New admin?</span><button type="button" id="switchBtn" onclick="switchAuth()">Create Account</button></div>
+  <div class="message" id="authMessage"></div>
+ </div>
+</section>
+
+<div class="layout hidden" id="dashboardSection">
+ <aside class="sidebar">
+  <h2>🎓 Student MS</h2>
+  <a href="#dashboard">🏠 Dashboard</a><a href="#add">➕ Add Student</a><a href="#records">📋 Student Records</a><a href="#attendance">📅 Attendance</a><a href="#results">📊 Marks &amp; Results</a><a href="#subjects">📚 BTech Subjects</a>
+ </aside>
+ <main class=<p class="made-by">Made by: Vishal Shrivastav
+  <div class="topbar"><div><h2>Welcome, <span id="adminName"></span>!</h2><p>Admin Dashboard</p></div><button class="logout" type="button" onclick="logout()">Logout</button></div>
+  <header id="dashboard"><h1>Dashboard</h1><p>Student Management System</p></header>
+
+  <section class="stats">
+   <div class="card"><p>Total Students</p><h2 id="totalStudents">0</h2></div><div class="card"><p>Course</p><h2>BTech</h2></div><div class="card"><p>System Status</p><h2>Active</h2></div><div class="card"><p>Branch-wise Students</p><h2 id="branchSummary" style="font-size:16px">No data</h2></div>
+  </section>
+
+  <section class="panel" id="subjects">
+   <h2>📚 BTech 1st Year Subjects</h2>
+   <div class="table-wrap"><table><thead><tr><th>S.No.</th><th>Subject Name</th><th>Subject Code</th></tr></thead><tbody>
+    <tr><td>1</td><td>Quantum Physics</td><td>AAS101E</td></tr>
+    <tr><td>2</td><td>Applied Mathematics 1</td><td>AAS103D</td></tr>
+    <tr><td>3</td><td>Fundamental of Electrical Engineering</td><td>AEE101A</td></tr>
+    <tr><td>4</td><td>Programming Language</td><td>ACS101</td></tr>
+    <tr><td>5</td><td>ITKS</td><td>AAS104</td></tr>
+    <tr><td>6</td><td>AI/PE</td><td>AAI101</td></tr>
+    <tr><td>7</td><td>EVS</td><td>AAC101</td></tr>
+   </tbody></table></div>
+  </section>
+
+  <section class="panel" id="add"><h2>Add Student</h2>
+   <form id="studentForm"><input id="name" placeholder="Student Name" required><input id="roll" placeholder="Roll Number" required><input id="branch" placeholder="Branch" required><input id="email" type="email" placeholder="Email" required>
+    <button type="submit" id="submitBtn">Add Student</button><button type="button" class="cancel" id="cancelBtn" onclick="cancelEdit()" hidden>Cancel Edit</button>
+   </form>
+  </section>
+
+  <section class="panel" id="records"><h2>Student Records</h2><button type="button" onclick="downloadStudentsCSV()">Download CSV</button><input class="search" id="search" placeholder="Search student...">
+   <div class="table-wrap"><table><thead><tr><th>Name</th><th>Roll No.</th><th>Branch</th><th>Email</th><th>Action</th></tr></thead><tbody id="studentList"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="attendance"><h2>📅 Attendance Management</h2><label for="attendanceDate">Select Date:</label><input type="date" id="attendanceDate">
+   <p class="notice">Select Present or Absent for each student, then save.</p>
+   <div class="stats"><div class="card"><p>Present</p><h2 id="presentCount">0</h2></div><div class="card"><p>Absent</p><h2 id="absentCount">0</h2></div><div class="card"><p>Attendance %</p><h2 id="attendancePercent">0%</h2></div></div>
+   <div class="table-wrap"><table><thead><tr><th>Student Name</th><th>Roll Number</th><th>Branch</th><th>Status</th></tr></thead><tbody id="attendanceList"></tbody></table></div>
+   <button type="button" onclick="saveAttendance()">Save Attendance</button><p id="attendanceMessage" class="notice"></p>
+  </section>
+
+  <section class="panel" id="results"><h2>📊 Marks &amp; Result Management</h2><p class="notice">Enter marks out of 100 for each subject.</p>
+   <form id="marksForm"><label for="marksStudent">Select Student:</label><select id="marksStudent" required><option value="">-- Select Student --</option></select>
+    <div class="form-grid">
+     <div><label for="quantumPhysics">Quantum Physics (AAS101E)</label><input type="number" id="quantumPhysics" min="0" max="100" required></div>
+     <div><label for="appliedMath1">Applied Mathematics 1 (AAS103D)</label><input type="number" id="appliedMath1" min="0" max="100" required></div>
+     <div><label for="electricalEngineering">Fundamental of Electrical Engineering (AEE101A)</label><input type="number" id="electricalEngineering" min="0" max="100" required></div>
+     <div><label for="programmingLanguage">Programming Language (ACS101)</label><input type="number" id="programmingLanguage" min="0" max="100" required></div>
+     <div><label for="itks">ITKS (AAS104)</label><input type="number" id="itks" min="0" max="100" required></div>
+     <div><label for="aiPe">AI/PE (AAI101)</label><input type="number" id="aiPe" min="0" max="100" required></div>
+     <div><label for="evs">EVS (AAC101)</label><input type="number" id="evs" min="0" max="100" required></div>
+    </div>
+    <button type="submit" id="saveMarksBtn">Save Marks</button><button type="button" class="cancel" id="cancelMarksBtn" onclick="cancelMarksEdit()" hidden>Cancel Edit</button>
+   </form>
+   <p id="marksMessage" class="notice"></p><h2>Student Results</h2><button type="button" onclick="downloadResultsCSV()">Download Results CSV</button>
+   <div class="table-wrap"><table><thead><tr><th>Student Name</th><th>Roll Number</th><th>Total</th><th>Percentage</th><th>Grade</th><th>Result</th><th>Action</th></tr></thead><tbody id="resultsList"></tbody></table></div>
+  </section>
+
+  <section class="panel hidden" id="profileSection">
+   <div class="no-print"><button type="button" class="cancel" onclick="closeProfile()">← Back to Dashboard</button></div>
+   <div id="profileContent"></div>
+   <div class="no-print"><button type="button" onclick="printStudentReport()">🖨️ Print / Save as PDF</button></div>
+  </section>
+ </main>
+</div>
+
+<script>
+function loadArray(key){try{const d=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(d)?d:[]}catch{return[]}}
+function loadObject(key){try{const d=JSON.parse(localStorage.getItem(key)||"{}");return d&&typeof d==="object"&&!Array.isArray(d)?d:{}}catch{return{}}}
+let admins=loadArray("admins"),students=loadArray("students"),attendance=loadObject("attendance"),marks=loadObject("marks");
+let editIndex=-1,editingMarksRoll=null;
+const studentForm=document.getElementById("studentForm");
+const searchInput=document.getElementById("search");
+const dateInput=document.getElementById("attendanceDate");
+const marksForm=document.getElementById("marksForm");
+
+const subjects=[
+ "quantumPhysics",
+ "appliedMath1",
+ "electricalEngineering",
+ "programmingLanguage",
+ "itks",
+ "aiPe",
+ "evs"
+];
+
+const subjectNames={
+ quantumPhysics:"Quantum Physics",
+ appliedMath1:"Applied Mathematics 1",
+ electricalEngineering:"Fundamental of Electrical Engineering",
+ programmingLanguage:"Programming Language",
+ itks:"ITKS",
+ aiPe:"AI/PE",
+ evs:"EVS"
+};
+
+function switchAuth(){
+ const lf=document.getElementById("loginForm");
+ const rf=document.getElementById("registerForm");
+ const show=!lf.classList.contains("hidden");
+ lf.classList.toggle("hidden",show);
+ rf.classList.toggle("hidden",!show);
+ document.getElementById("authSubtitle").textContent=show?"Admin Registration":"Admin Login";
+ document.getElementById("switchLabel").textContent=show?"Already registered?":"New admin?";
+ document.getElementById("switchBtn").textContent=show?"Login":"Create Account";
+ document.getElementById("authMessage").textContent="";
+}
+
+document.getElementById("registerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const username=document.getElementById("regUsername").value.trim();
+ const password=document.getElementById("regPassword").value;
+ const confirmPass=document.getElementById("confirmPassword").value;
+ if(password.length<6)return alert("Password must have at least 6 characters.");
+ if(password!==confirmPass)return alert("Passwords do not match.");
+ if(admins.some(a=>a.username.toLowerCase()===username.toLowerCase()))return alert("Username already exists.");
+ admins.push({username,password});
+ localStorage.setItem("admins",JSON.stringify(admins));
+ alert("Registration successful. Please login.");
+ e.target.reset();
+ switchAuth();
+});
+
+document.getElementById("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const username=document.getElementById("loginUsername").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const admin=admins.find(a=>a.username.toLowerCase()===username.toLowerCase()&&a.password===password);
+ if(!admin){
+  const m=document.getElementById("authMessage");
+  m.textContent="Invalid username or password.";
+  m.style.color="red";
+  return;
+ }
+ sessionStorage.setItem("loggedInAdmin",admin.username);
+ showDashboard(admin.username);
+});
+
+function showDashboard(username){
+ document.getElementById("authSection").classList.add("hidden");
+ document.getElementById("dashboardSection").classList.remove("hidden");
+ document.getElementById("adminName").textContent=username;
+ refreshDashboard();
+}
+function logout(){
+ sessionStorage.removeItem("loggedInAdmin");
+ document.getElementById("dashboardSection").classList.add("hidden");
+ document.getElementById("authSection").classList.remove("hidden");
+ document.getElementById("loginForm").reset();
+}
+function saveStudents(){localStorage.setItem("students",JSON.stringify(students))}
+
+function displayStudents(list=students){
+ const table=document.getElementById("studentList");
+ table.innerHTML="";
+ if(!list.length){
+  const r=table.insertRow(),c=r.insertCell();
+  c.colSpan=5;
+  c.textContent="No student records found.";
+  c.style.textAlign="center";
+ }
+ list.forEach(student=>{
+  const index=students.indexOf(student),row=table.insertRow();
+  [student.name,student.roll,student.branch,student.email].forEach(v=>row.insertCell().textContent=v||"");
+  const cell=row.insertCell();
+  const edit=document.createElement("button"),del=document.createElement("button"),profile=document.createElement("button");
+  edit.type=del.type=profile.type="button";
+  edit.textContent="Edit";edit.className="edit";edit.onclick=()=>editStudent(index);
+  del.textContent="Delete";del.className="delete";del.onclick=()=>deleteStudent(index);
+  profile.textContent="View Profile";profile.onclick=()=>viewStudentProfile(student.roll);
+  cell.append(edit,del,profile);
+ });
+ document.getElementById("totalStudents").textContent=students.length;
+ const counts={};
+ students.forEach(s=>{const b=(s.branch||"").toUpperCase();counts[b]=(counts[b]||0)+1});
+ document.getElementById("branchSummary").textContent=Object.entries(counts).map(([b,n])=>`${b}: ${n}`).join(" | ")||"No data";
+ renderAttendance();
+ renderMarks();
+}
+
+studentForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ const student={
+  name:document.getElementById("name").value.trim(),
+  roll:document.getElementById("roll").value.trim(),
+  branch:document.getElementById("branch").value.trim(),
+  email:document.getElementById("email").value.trim()
+ };
+ if(students.some((s,i)=>s.roll.toLowerCase()===student.roll.toLowerCase()&&i!==editIndex))return alert("This roll number already exists.");
+ if(editIndex===-1)students.push(student);
+ else{
+  const oldRoll=students[editIndex].roll;
+  students[editIndex]=student;
+  if(oldRoll!==student.roll){
+   if(marks[oldRoll]){marks[student.roll]=marks[oldRoll];delete marks[oldRoll]}
+   Object.keys(attendance).forEach(d=>{
+    if(attendance[d]?.[oldRoll]!==undefined){attendance[d][student.roll]=attendance[d][oldRoll];delete attendance[d][oldRoll]}
+   });
+   localStorage.setItem("marks",JSON.stringify(marks));
+   localStorage.setItem("attendance",JSON.stringify(attendance));
+  }
+  editIndex=-1;
+ }
+ saveStudents();studentForm.reset();
+ document.getElementById("submitBtn").textContent="Add Student";
+ document.getElementById("cancelBtn").hidden=true;
+ refreshDashboard();
+});
+
+function editStudent(i){
+ const s=students[i];if(!s)return;
+ ["name","roll","branch","email"].forEach(k=>document.getElementById(k).value=s[k]||"");
+ editIndex=i;
+ document.getElementById("submitBtn").textContent="Update Student";
+ document.getElementById("cancelBtn").hidden=false;
+ document.getElementById("add").scrollIntoView({behavior:"smooth"});
+}
+function cancelEdit(){
+ editIndex=-1;studentForm.reset();
+ document.getElementById("submitBtn").textContent="Add Student";
+ document.getElementById("cancelBtn").hidden=true;
+}
+function deleteStudent(i){
+ const s=students[i];
+ if(!s||!confirm("Are you sure you want to delete this student?"))return;
+ students.splice(i,1);delete marks[s.roll];
+ Object.keys(attendance).forEach(d=>{if(attendance[d])delete attendance[d][s.roll]});
+ localStorage.setItem("marks",JSON.stringify(marks));
+ localStorage.setItem("attendance",JSON.stringify(attendance));
+ saveStudents();refreshDashboard();
+}
+searchInput.addEventListener("input",()=>{
+ const q=searchInput.value.toLowerCase();
+ displayStudents(students.filter(s=>[s.name,s.roll,s.branch,s.email].some(v=>(v||"").toLowerCase().includes(q))));
+});
+
+function downloadFile(rows,filename){
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadStudentsCSV(){
+ if(!students.length)return alert("No student records to download.");
+ downloadFile([["Name","Roll Number","Branch","Email"],...students.map(s=>[s.name,s.roll,s.branch,s.email])],"student-records.csv");
+}
+function getToday(){
+ const d=new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+dateInput.value=getToday();
+
+function renderAttendance(){
+ const table=document.getElementById("attendanceList");
+ table.innerHTML="";
+ const daily=attendance[dateInput.value]||{};
+ if(!students.length){
+  const r=table.insertRow(),c=r.insertCell();c.colSpan=4;
+  c.textContent="Add students before marking attendance.";
+  c.style.textAlign="center";
+ }
+ students.forEach(s=>{
+  const r=table.insertRow();
+  [s.name,s.roll,s.branch].forEach(v=>r.insertCell().textContent=v||"");
+  const c=r.insertCell(),sel=document.createElement("select");
+  ["Not Marked","Present","Absent"].forEach(v=>{
+   const o=document.createElement("option");o.value=o.textContent=v;sel.appendChild(o);
+  });
+  sel.value=daily[s.roll]||"Not Marked";
+  sel.dataset.roll=s.roll;
+  sel.addEventListener("change",updateAttendanceSummary);
+  c.appendChild(sel);
+ });
+ updateAttendanceSummary();
+}
+function updateAttendanceSummary(){
+ let p=0,a=0;
+ document.querySelectorAll("#attendanceList select").forEach(s=>{
+  if(s.value==="Present")p++;
+  if(s.value==="Absent")a++;
+ });
+ const n=p+a;
+ document.getElementById("presentCount").textContent=p;
+ document.getElementById("absentCount").textContent=a;
+ document.getElementById("attendancePercent").textContent=(n?p/n*100:0).toFixed(1)+"%";
+}
+function saveAttendance(){
+ const date=dateInput.value;
+ if(!date)return alert("Please select a date.");
+ if(!students.length)return alert("Please add students first.");
+ const daily={};
+ for(const s of document.querySelectorAll("#attendanceList select")){
+  if(s.value==="Not Marked")return alert("Please mark attendance for every student.");
+  daily[s.dataset.roll]=s.value;
+ }
+ attendance[date]=daily;
+ localStorage.setItem("attendance",JSON.stringify(attendance));
+ document.getElementById("attendanceMessage").textContent=`Attendance saved for ${date}.`;
+ updateAttendanceSummary();
+}
+dateInput.addEventListener("change",()=>{
+ document.getElementById("attendanceMessage").textContent="";
+ renderAttendance();
+});
+
+function calculateResult(m){
+ const total=subjects.reduce((sum,k)=>sum+Number(m[k]||0),0);
+ const percentage=total/subjects.length;
+ const failed=subjects.some(k=>Number(m[k])<35);
+ let grade="F";
+ if(!failed&&percentage>=90)grade="A+";
+ else if(!failed&&percentage>=80)grade="A";
+ else if(!failed&&percentage>=70)grade="B";
+ else if(!failed&&percentage>=60)grade="C";
+ else if(!failed&&percentage>=35)grade="D";
+ return{total,percentage,failed,grade,result:failed?"Fail":"Pass"};
+}
+
+function renderMarks(){
+ const sel=document.getElementById("marksStudent"),old=sel.value;
+ sel.innerHTML='<option value="">-- Select Student --</option>';
+ students.forEach(s=>{
+  const o=document.createElement("option");
+  o.value=s.roll;o.textContent=`${s.name} (${s.roll})`;sel.appendChild(o);
+ });
+ if(students.some(s=>s.roll===old))sel.value=old;
+ const table=document.getElementById("resultsList");
+ table.innerHTML="";
+ if(!students.length){
+  const r=table.insertRow(),c=r.insertCell();c.colSpan=7;
+  c.textContent="Add students before entering marks.";
+  c.style.textAlign="center";
+  return;
+ }
+ students.forEach(s=>{
+  const m=marks[s.roll],r=table.insertRow();
+  r.insertCell().textContent=s.name;r.insertCell().textContent=s.roll;
+  if(!m){["Not entered","—","—","—"].forEach(v=>r.insertCell().textContent=v);}
+  else{
+   const x=calculateResult(m);
+   r.insertCell().textContent=x.total+"/700";
+   r.insertCell().textContent=x.percentage.toFixed(1)+"%";
+   r.insertCell().textContent=x.grade;
+   const c=r.insertCell();c.textContent=x.result;c.className=x.failed?"status-fail":"status-pass";
+  }
+  const c=r.insertCell(),b=document.createElement("button");
+  b.type="button";b.className="edit";b.textContent=m?"Edit Marks":"Add Marks";
+  b.onclick=()=>editMarks(s.roll);c.appendChild(b);
+ });
+}
+
+marksForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ const roll=document.getElementById("marksStudent").value;
+ if(!roll){alert("Please select a student.");return;}
+ const m={};
+ for(const k of subjects){
+  const el=document.getElementById(k);
+  if(!el){alert("Subject input not found: "+k);return;}
+  const raw=el.value.trim(),v=Number(raw);
+  if(raw===""||!Number.isInteger(v)||v<0||v>100){
+   alert("Please enter marks between 0 and 100.");el.focus();return;
+  }
+  m[k]=v;
+ }
+ marks[roll]=m;
+ localStorage.setItem("marks",JSON.stringify(marks));
+ marksForm.reset();
+ editingMarksRoll=null;
+ document.getElementById("saveMarksBtn").textContent="Save Marks";
+ document.getElementById("cancelMarksBtn").hidden=true;
+ renderMarks();
+ alert("Marks saved successfully!");
+});
+
+function editMarks(roll){
+ const m=marks[roll];if(!m)return;
+ document.getElementById("marksStudent").value=roll;
+ subjects.forEach(k=>document.getElementById(k).value=m[k]??"");
+ editingMarksRoll=roll;
+ document.getElementById("saveMarksBtn").textContent="Update Marks";
+ document.getElementById("cancelMarksBtn").hidden=false;
+ document.getElementById("results").scrollIntoView({behavior:"smooth"});
+}
+function cancelMarksEdit(){
+ editingMarksRoll=null;marksForm.reset();
+ document.getElementById("saveMarksBtn").textContent="Save Marks";
+ document.getElementById("cancelMarksBtn").hidden=true;
+ document.getElementById("marksMessage").textContent="";
+}
+function downloadResultsCSV(){
+ if(!students.length)return alert("No student results to download.");
+ const rows=[["Student Name","Roll Number","Total","Percentage","Grade","Result"],
+ ...students.map(s=>{
+  if(!marks[s.roll])return[s.name,s.roll,"Not entered","","",""];
+  const x=calculateResult(marks[s.roll]);
+  return[s.name,s.roll,x.total+"/700",x.percentage.toFixed(1)+"%",x.grade,x.result];
+ })];
+ downloadFile(rows,"student-results.csv");
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function getStudentAttendance(roll){
+ let present=0,absent=0;const history=[];
+ Object.keys(attendance).sort().forEach(date=>{
+  const status=attendance[date]?.[roll];
+  if(status==="Present")present++;
+  else if(status==="Absent")absent++;
+  if(status==="Present"||status==="Absent")history.push({date,status});
+ });
+ const total=present+absent;
+ return{present,absent,total,percentage:total?present/total*100:0,history};
+}
+
+function viewStudentProfile(roll){
+ const s=students.find(x=>x.roll===roll);
+ if(!s)return alert("Student not found.");
+ const a=getStudentAttendance(roll),m=marks[roll],content=document.getElementById("profileContent");
+ let marksHTML="";
+ if(m){
+  const result=calculateResult(m);
+  marksHTML=`<h2>📊 Academic Report</h2>
+   <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Marks</th><th>Maximum</th></tr></thead><tbody>
+   ${subjects.map(k=>`<tr><td>${subjectNames[k]}</td><td>${Number(m[k]||0)}</td><td>100</td></tr>`).join("")}
+   </tbody></table></div>
+   <div class="profile-details">
+    <div class="profile-item"><p>Total Marks</p><strong>${result.total}/700</strong></div>
+    <div class="profile-item"><p>Percentage</p><strong>${result.percentage.toFixed(1)}%</strong></div>
+    <div class="profile-item"><p>Grade</p><strong>${result.grade}</strong></div>
+    <div class="profile-item"><p>Final Result</p><strong class="${result.failed?"status-fail":"status-pass"}">${result.result}</strong></div>
+   </div>`;
+ }else{
+  marksHTML="<p class='notice'>Marks have not been entered for this student yet.</p>";
+ }
+ const historyHTML=a.history.length
+  ?`<div class="table-wrap"><table><thead><tr><th>Date</th><th>Attendance</th></tr></thead><tbody>${a.history.slice().reverse().map(h=>`<tr><td>${escapeHTML(h.date)}</td><td>${h.status}</td></tr>`).join("")}</tbody></table></div>`
+  :"<p class='notice'>No attendance records available.</p>";
+ content.innerHTML=`<h1 class="profile-heading">🎓 Student Profile</h1>
+  <div class="profile-details">
+   <div class="profile-item"><p>Student Name</p><strong>${escapeHTML(s.name)}</strong></div>
+   <div class="profile-item"><p>Roll Number</p><strong>${escapeHTML(s.roll)}</strong></div>
+   <div class="profile-item"><p>Branch</p><strong>${escapeHTML(s.branch)}</strong></div>
+   <div class="profile-item"><p>Email</p><strong>${escapeHTML(s.email)}</strong></div>
+  </div>
+  <h2>📅 Attendance Report</h2>
+  <div class="profile-details">
+   <div class="profile-item"><p>Present Days</p><strong>${a.present}</strong></div>
+   <div class="profile-item"><p>Absent Days</p><strong>${a.absent}</strong></div>
+   <div class="profile-item"><p>Total Marked Days</p><strong>${a.total}</strong></div>
+   <div class="profile-item"><p>Attendance Percentage</p><strong>${a.percentage.toFixed(1)}%</strong></div>
+  </div>
+  <h3>Attendance History</h3>${historyHTML}
+  ${marksHTML}`;
+ document.getElementById("profileSection").classList.remove("hidden");
+ document.getElementById("profileSection").scrollIntoView({behavior:"smooth"});
+}
+
+function closeProfile(){
+ document.getElementById("profileSection").classList.add("hidden");
+ document.getElementById("records").scrollIntoView({behavior:"smooth"});
+}
+function printStudentReport(){
+ if(document.getElementById("profileSection").classList.contains("hidden"))return alert("Please open a student profile first.");
+ window.print();
+}
+function refreshDashboard(){displayStudents()}
+const activeAdmin=sessionStorage.getItem("loggedInAdmin");
+if(activeAdmin)showDashboard(activeAdmin);
+</script>
+</body>
+</html>
+```
